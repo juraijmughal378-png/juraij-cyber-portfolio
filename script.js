@@ -136,7 +136,7 @@
   var typed = document.getElementById("typedRole");
   if (typed) {
     var roles = [
-      "Junior Penetration Tester",
+      "Web Application Penetration Tester",
       "Web Security & OSINT Specialist",
       "Digital Forensics Investigator",
       "Bug Bounty & CTF Player",

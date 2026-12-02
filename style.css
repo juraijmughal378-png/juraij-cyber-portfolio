@@ -430,3 +430,7 @@ body{
 /* ===== CYNEX-style nebula background ===== */
 body{background-color:#040409;background-image:radial-gradient(1100px 700px at 88% -5%,rgba(124,58,237,.50),transparent 62%),radial-gradient(950px 680px at -12% 102%,rgba(37,99,235,.34),transparent 62%),radial-gradient(820px 560px at 50% 118%,rgba(45,212,191,.13),transparent 60%);background-attachment:fixed}
 .hero{background:radial-gradient(1000px 620px at 85% -10%,rgba(124,58,237,.42),transparent 62%),radial-gradient(760px 520px at 6% 0%,rgba(37,99,235,.26),transparent 60%),transparent}.section-alt{background:rgba(7,9,15,.80)}
+
+/* GitHub Arcade strips (contribution-graph games between sections) */
+.arcade-strip{padding:44px 0}
+.arcade-strip img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}

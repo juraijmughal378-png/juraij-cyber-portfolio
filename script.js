@@ -28,48 +28,116 @@
     grid.appendChild(fig);
   });
 
-  /* ---------- Three.js: gold wireframe dragon-orb + particle field ---------- */
+  /* ---------- Three.js: interactive 3D Earth globe (gold, hacker theme) ---------- */
   try {
     var canvas = document.getElementById("bg3d");
     var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 100);
-    camera.position.z = 9;
+    camera.position.z = 9.5;
 
-    var orb = new THREE.Mesh(
-      new THREE.TorusKnotGeometry(2.15, 0.62, 220, 28),
-      new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.95, roughness: 0.22, wireframe: true, transparent: true, opacity: 0.5 })
-    );
-    orb.position.set(3.4, 0.6, -1.5);
-    scene.add(orb);
+    var globe = new THREE.Group();
+    var R = 2.55;
+    globe.position.set(3.1, 0.35, -1.2);
+    scene.add(globe);
 
-    var core = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(1.15, 1),
-      new THREE.MeshStandardMaterial({ color: 0xffd700, metalness: 1, roughness: 0.15, flatShading: true, transparent: true, opacity: 0.85 })
-    );
-    core.position.copy(orb.position);
-    scene.add(core);
+    // dark core sphere + gold wireframe shell
+    globe.add(new THREE.Mesh(
+      new THREE.SphereGeometry(R * 0.985, 48, 48),
+      new THREE.MeshStandardMaterial({ color: 0x0d0a04, metalness: 0.4, roughness: 0.85 })
+    ));
+    globe.add(new THREE.Mesh(
+      new THREE.SphereGeometry(R, 36, 24),
+      new THREE.MeshBasicMaterial({ color: 0xd4af37, wireframe: true, transparent: true, opacity: 0.16 })
+    ));
 
-    var N = 1400, pos = new Float32Array(N * 3);
-    for (var i = 0; i < N; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 26;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 16;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * 10 - 2;
+    function latLng(lat, lng, r) {
+      var phi = (90 - lat) * Math.PI / 180, th = (lng + 180) * Math.PI / 180;
+      return new THREE.Vector3(-r * Math.sin(phi) * Math.cos(th), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(th));
+    }
+
+    // dotted landmass feel: fibonacci points, denser glow near "cities"
+    var cities = [
+      [34.37, 73.47], [33.72, 73.04], [24.86, 67.0], [51.5, -0.12], [40.71, -74.0],
+      [37.77, -122.42], [25.2, 55.27], [1.35, 103.82], [35.68, 139.69], [52.52, 13.4],
+      [-33.87, 151.21], [19.08, 72.88], [55.75, 37.62], [-23.55, -46.63], [30.04, 31.24]
+    ];
+    var dotPos = [], dotCol = [], gold = new THREE.Color(0xd4af37), bright = new THREE.Color(0xffd700);
+    var NPTS = 2600, GA = Math.PI * (3 - Math.sqrt(5));
+    for (var i = 0; i < NPTS; i++) {
+      var y = 1 - (i / (NPTS - 1)) * 2, rad = Math.sqrt(1 - y * y), th2 = GA * i;
+      var p = new THREE.Vector3(Math.cos(th2) * rad, y, Math.sin(th2) * rad).multiplyScalar(R * 1.005);
+      dotPos.push(p.x, p.y, p.z);
+      var near = 0;
+      for (var c = 0; c < cities.length; c++) {
+        var cp = latLng(cities[c][0], cities[c][1], R);
+        near = Math.max(near, 1 - p.distanceTo(cp) / (R * 1.15));
+      }
+      var col = gold.clone().lerp(bright, Math.max(0, near));
+      dotCol.push(col.r, col.g, col.b);
+    }
+    var dgeo = new THREE.BufferGeometry();
+    dgeo.setAttribute("position", new THREE.Float32BufferAttribute(dotPos, 3));
+    dgeo.setAttribute("color", new THREE.Float32BufferAttribute(dotCol, 3));
+    globe.add(new THREE.Points(dgeo, new THREE.PointsMaterial({ size: 0.032, vertexColors: true, transparent: true, opacity: 0.9 })));
+
+    // glowing city markers with pulse rings
+    var markers = [];
+    cities.forEach(function (c, idx) {
+      var m = new THREE.Mesh(
+        new THREE.SphereGeometry(idx === 0 ? 0.055 : 0.038, 12, 12),
+        new THREE.MeshBasicMaterial({ color: idx === 0 ? 0xffffff : 0xffd700 })
+      );
+      m.position.copy(latLng(c[0], c[1], R * 1.02));
+      globe.add(m); markers.push(m);
+    });
+
+    // animated arcs from Muzaffarabad (home) to the world
+    var arcs = [];
+    cities.slice(1).forEach(function (c) {
+      var a = latLng(cities[0][0], cities[0][1], R * 1.02);
+      var b = latLng(c[0], c[1], R * 1.02);
+      var mid = a.clone().add(b).multiplyScalar(0.5).normalize().multiplyScalar(R * (1.25 + a.distanceTo(b) / R * 0.22));
+      var curve = new THREE.QuadraticBezierCurve3(a, mid, b);
+      var pts = curve.getPoints(64);
+      var geo = new THREE.BufferGeometry().setFromPoints(pts);
+      var line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0xffd700, transparent: true, opacity: 0.55 }));
+      globe.add(line);
+      var pulse = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 10), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+      globe.add(pulse);
+      arcs.push({ curve: curve, pulse: pulse, off: Math.random() });
+    });
+
+    // ambient particle field
+    var N = 1100, pos = new Float32Array(N * 3);
+    for (var j = 0; j < N; j++) {
+      pos[j * 3] = (Math.random() - 0.5) * 26;
+      pos[j * 3 + 1] = (Math.random() - 0.5) * 16;
+      pos[j * 3 + 2] = (Math.random() - 0.5) * 10 - 2;
     }
     var pgeo = new THREE.BufferGeometry();
     pgeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    var points = new THREE.Points(pgeo, new THREE.PointsMaterial({ color: 0xd4af37, size: 0.035, transparent: true, opacity: 0.75 }));
+    var points = new THREE.Points(pgeo, new THREE.PointsMaterial({ color: 0xd4af37, size: 0.03, transparent: true, opacity: 0.65 }));
     scene.add(points);
 
-    scene.add(new THREE.AmbientLight(0x554411, 1.4));
-    var key = new THREE.PointLight(0xffd700, 2.4, 40); key.position.set(6, 5, 6); scene.add(key);
-    var fill = new THREE.PointLight(0x88aaff, 0.7, 40); fill.position.set(-7, -4, 4); scene.add(fill);
+    scene.add(new THREE.AmbientLight(0x665522, 1.6));
+    var key = new THREE.PointLight(0xffd700, 2.2, 40); key.position.set(6, 5, 6); scene.add(key);
+    var fill = new THREE.PointLight(0x88aaff, 0.6, 40); fill.position.set(-7, -4, 4); scene.add(fill);
 
-    var mx = 0, my = 0, scrollY = 0;
+    // drag to rotate the globe
+    var dragging = false, px = 0, py = 0, vx = 0.0035, vy = 0, rotX = 0.32, rotY = -1.15;
+    canvas.style.pointerEvents = "auto";
+    addEventListener("pointerdown", function (e) { if (e.target === canvas) { dragging = true; px = e.clientX; py = e.clientY; } });
     addEventListener("pointermove", function (e) {
-      mx = (e.clientX / innerWidth - 0.5) * 2;
-      my = (e.clientY / innerHeight - 0.5) * 2;
+      if (!dragging) return;
+      vx = (e.clientX - px) * 0.00045; vy = (e.clientY - py) * 0.00045;
+      rotY += vx * 8; rotX += vy * 8;
+      rotX = Math.max(-1.1, Math.min(1.1, rotX));
+      px = e.clientX; py = e.clientY;
     });
+    addEventListener("pointerup", function () { dragging = false; });
+
+    var scrollY = 0;
     addEventListener("scroll", function () { scrollY = window.scrollY; }, { passive: true });
 
     function resize() {
@@ -77,20 +145,30 @@
       renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
       camera.aspect = innerWidth / innerHeight;
       camera.updateProjectionMatrix();
-      orb.position.x = innerWidth < 760 ? 0 : 3.4;
-      core.position.x = orb.position.x;
+      globe.position.x = innerWidth < 760 ? 0 : 3.1;
+      globe.position.y = innerWidth < 760 ? 1.6 : 0.35;
     }
     addEventListener("resize", resize); resize();
 
     var t = 0;
     (function loop() {
       requestAnimationFrame(loop);
-      t += reduced ? 0 : 0.004;
-      orb.rotation.x = t * 0.9; orb.rotation.y = t * 1.3;
-      core.rotation.y = -t * 1.8; core.rotation.x = t;
-      points.rotation.y = t * 0.12;
-      camera.position.x += (mx * 0.9 - camera.position.x) * 0.04;
-      camera.position.y += (-my * 0.6 - scrollY * 0.0012 - camera.position.y) * 0.04;
+      t += reduced ? 0 : 0.016;
+      if (!dragging) rotY += 0.0035;
+      globe.rotation.y = rotY;
+      globe.rotation.x = rotX;
+      arcs.forEach(function (a) {
+        var u = (t * 0.14 + a.off) % 1;
+        a.pulse.position.copy(a.curve.getPoint(u));
+        var s = 0.6 + Math.sin(u * Math.PI) * 0.9;
+        a.pulse.scale.set(s, s, s);
+      });
+      markers.forEach(function (m, i) {
+        var s = 1 + Math.sin(t * 2.4 + i * 1.3) * 0.35;
+        m.scale.set(s, s, s);
+      });
+      points.rotation.y = t * 0.012;
+      camera.position.y += (-scrollY * 0.0011 - camera.position.y) * 0.05;
       camera.lookAt(0, 0, 0);
       renderer.render(scene, camera);
     })();

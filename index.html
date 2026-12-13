@@ -1,123 +1,793 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Juraij Sadaqat | Web Application Penetration Tester</title>
-<meta name="description" content="Juraij Sadaqat — web application penetration tester, API security researcher and builder of B0LA-HUNT3R. OWASP Top 10, BOLA, OSINT and digital forensics with evidence-first reports.">
-<meta name="theme-color" content="#100d14"><link rel="canonical" href="https://juraijmughal378-png.github.io/juraij-cyber-portfolio/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23100d14'/><text x='50' y='68' font-size='48' text-anchor='middle' fill='%23e8c877' font-family='monospace' font-weight='700'>JS</text></svg>">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Juraij Sadaqat","jobTitle":"Web Application Penetration Tester","email":"mailto:juraijmughal378@gmail.com","url":"https://juraijmughal378-png.github.io/juraij-cyber-portfolio/","sameAs":["https://github.com/juraijmughal378-png","https://www.linkedin.com/in/juraij-sadaqat-b92a4939a/","https://x.com/juraijmughal_78"]}</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dr4g0n J — Juraij Sadaqat | Web App Penetration Tester</title>
+<meta name="description" content="Juraij Sadaqat (Dr4g0n J) — Web Application Penetration Tester & Bug Bounty Hunter from Muzaffarabad, Pakistan. Hunt the monsters, become the dragon." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#0a0a0c;
+  --bg-2:#0f0f13;
+  --bg-3:#14141a;
+  --line:rgba(212,175,55,.14);
+  --line-soft:rgba(255,255,255,.07);
+  --gold:#d4af37;
+  --gold-bright:#f2d16b;
+  --gold-dim:#9a7f2a;
+  --ink:#ece7dc;
+  --ink-dim:#9c978c;
+  --ink-faint:#5c5952;
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+::selection{background:var(--gold);color:#0a0a0c}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-weight:300;
+  line-height:1.7;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+/* ---------- backdrop layers ---------- */
+.bg-grid{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(212,175,55,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(212,175,55,.035) 1px,transparent 1px);
+  background-size:72px 72px;
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%);
+}
+.bg-glow{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(600px 400px at 85% 8%,rgba(212,175,55,.07),transparent 70%),
+    radial-gradient(700px 500px at 8% 90%,rgba(212,175,55,.05),transparent 70%);
+}
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+
+/* ---------- nav ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 4vw;
+  transition:background .4s var(--ease),border-color .4s,backdrop-filter .4s;
+  border-bottom:1px solid transparent;
+}
+nav.scrolled{
+  background:rgba(10,10,12,.82);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom-color:var(--line);
+}
+.brand{
+  font-family:var(--mono);font-size:.95rem;letter-spacing:.14em;
+  color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:.6rem;
+}
+.brand .glyph{
+  width:30px;height:30px;border:1px solid var(--gold);display:grid;place-items:center;
+  color:var(--gold);font-size:.8rem;transform:rotate(45deg);
+}
+.brand .glyph span{transform:rotate(-45deg)}
+.brand em{color:var(--gold);font-style:normal}
+.nav-links{display:flex;gap:2.4rem;list-style:none}
+.nav-links a{
+  color:var(--ink-dim);text-decoration:none;font-size:.78rem;letter-spacing:.22em;
+  text-transform:uppercase;font-weight:400;position:relative;transition:color .3s;
+}
+.nav-links a::after{
+  content:'';position:absolute;left:0;bottom:-6px;width:0;height:1px;
+  background:var(--gold);transition:width .35s var(--ease);
+}
+.nav-links a:hover{color:var(--gold-bright)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold);border:1px solid var(--gold-dim);padding:.55rem 1.1rem;
+  text-decoration:none;transition:all .3s;
+}
+.nav-cta:hover{background:var(--gold);color:#0a0a0c;border-color:var(--gold)}
+.burger{display:none;background:none;border:none;cursor:pointer;z-index:110;padding:.4rem}
+.burger span{display:block;width:24px;height:1.5px;background:var(--gold);margin:6px 0;transition:.35s var(--ease)}
+.burger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.mobile-menu{
+  position:fixed;inset:0;z-index:105;background:rgba(10,10,12,.97);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2rem;
+  opacity:0;pointer-events:none;transition:opacity .4s var(--ease);
+}
+.mobile-menu.open{opacity:1;pointer-events:auto}
+.mobile-menu a{
+  font-family:var(--serif);font-size:1.9rem;color:var(--ink);text-decoration:none;
+  transition:color .3s;
+}
+.mobile-menu a:hover{color:var(--gold)}
+.mobile-menu .mm-tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+
+/* ---------- shared layout ---------- */
+section{padding:8rem 4vw;max-width:1280px;margin:0 auto}
+.sec-head{display:flex;align-items:baseline;gap:1.4rem;margin-bottom:3.5rem;flex-wrap:wrap}
+.sec-index{font-family:var(--mono);color:var(--gold);font-size:.8rem;letter-spacing:.2em}
+.sec-title{
+  font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.5vw,3.2rem);
+  letter-spacing:-.01em;line-height:1.1;
+}
+.sec-title em{font-style:italic;color:var(--gold)}
+.sec-rule{flex:1;height:1px;background:var(--line);min-width:60px;align-self:center}
+.eyebrow{
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--gold);display:block;margin-bottom:1rem;
+}
+
+/* ---------- hero ---------- */
+#hero{
+  min-height:100vh;max-width:none;display:flex;align-items:center;
+  padding:9rem 4vw 5rem;position:relative;
+}
+.hero-inner{max-width:1280px;margin:0 auto;width:100%;display:grid;grid-template-columns:1.15fr .85fr;gap:4rem;align-items:center}
+.hero-eyebrow{
+  font-family:var(--mono);font-size:.75rem;letter-spacing:.3em;color:var(--gold);
+  text-transform:uppercase;display:flex;align-items:center;gap:.9rem;margin-bottom:2rem;
+}
+.hero-eyebrow::before{content:'';width:44px;height:1px;background:var(--gold)}
+h1{
+  font-family:var(--serif);font-weight:300;font-size:clamp(3rem,7.5vw,5.6rem);
+  line-height:1.02;letter-spacing:-.02em;
+}
+h1 .h-name{display:block;font-weight:600;font-style:italic;color:var(--gold)}
+h1 .h-sub{display:block;font-size:.42em;color:var(--ink-dim);letter-spacing:.02em;margin-top:1.1rem;font-weight:300;font-style:normal;font-family:var(--sans)}
+.motto{
+  margin-top:2.2rem;font-family:var(--mono);font-size:.85rem;color:var(--ink-dim);
+  border-left:2px solid var(--gold);padding-left:1.2rem;
+}
+.motto b{color:var(--gold-bright);font-weight:500}
+.hero-ctas{display:flex;gap:1.2rem;margin-top:3rem;flex-wrap:wrap}
+.btn{
+  font-family:var(--mono);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
+  padding:1rem 2rem;text-decoration:none;transition:all .35s var(--ease);position:relative;
+  display:inline-flex;align-items:center;gap:.7rem;
+}
+.btn-solid{background:var(--gold);color:#0a0a0c;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.btn-solid:hover{background:var(--gold-bright);transform:translateY(-2px)}
+.btn-ghost{color:var(--gold);border:1px solid var(--gold-dim);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.btn-ghost:hover{border-color:var(--gold);background:rgba(212,175,55,.08);transform:translateY(-2px)}
+
+.terminal{
+  background:var(--bg-2);border:1px solid var(--line);font-family:var(--mono);
+  box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(212,175,55,.05),0 0 60px rgba(212,175,55,.06);
+  animation:float 7s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.term-bar{
+  display:flex;align-items:center;gap:.5rem;padding:.75rem 1rem;
+  border-bottom:1px solid var(--line-soft);background:var(--bg-3);
+}
+.term-bar i{width:10px;height:10px;border-radius:50%;display:block}
+.term-bar i:nth-child(1){background:#3d3d45}
+.term-bar i:nth-child(2){background:var(--gold-dim)}
+.term-bar i:nth-child(3){background:var(--gold)}
+.term-bar span{margin-left:auto;font-size:.62rem;color:var(--ink-faint);letter-spacing:.1em}
+.term-body{padding:1.4rem 1.4rem 1.6rem;font-size:.78rem;line-height:1.9;color:var(--ink-dim);min-height:230px}
+.term-body .p{color:var(--gold)}
+.term-body .ok{color:#7ec98f}
+.term-body .warn{color:var(--gold-bright)}
+.caret{display:inline-block;width:8px;height:14px;background:var(--gold);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);margin-top:4rem;max-width:1280px;
+}
+.stat{background:var(--bg);padding:1.6rem 1.2rem;text-align:center}
+.stat .num{font-family:var(--serif);font-size:clamp(1.8rem,3.4vw,2.6rem);color:var(--gold);font-weight:600}
+.stat .lbl{font-family:var(--mono);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-faint);margin-top:.4rem}
+.scroll-hint{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.34em;color:var(--ink-faint);
+  text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:.8rem;
+}
+.scroll-hint::after{content:'';width:1px;height:42px;background:linear-gradient(var(--gold),transparent);animation:drop 2s var(--ease) infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:start}
+.about-lede{font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:300;line-height:1.5}
+.about-lede em{color:var(--gold);font-style:italic}
+.about-body p{color:var(--ink-dim);margin-bottom:1.3rem;font-size:.98rem}
+.about-body strong{color:var(--ink);font-weight:500}
+.about-facts{margin-top:2.5rem;border-top:1px solid var(--line)}
+.fact{
+  display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;
+  border-bottom:1px solid var(--line-soft);font-size:.85rem;
+}
+.fact b{font-family:var(--mono);font-weight:400;color:var(--gold);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;min-width:130px;padding-top:.2rem}
+.fact span{color:var(--ink-dim);text-align:right}
+
+/* ---------- services ---------- */
+#services{max-width:none;background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.services-inner{max-width:1280px;margin:0 auto}
+.svc-list{border-top:1px solid var(--line)}
+.svc{
+  display:grid;grid-template-columns:70px 1fr auto;gap:2rem;align-items:center;
+  padding:2.2rem 1rem;border-bottom:1px solid var(--line-soft);
+  transition:background .35s,padding-left .35s var(--ease);position:relative;
+}
+.svc:hover{background:rgba(212,175,55,.04);padding-left:2rem}
+.svc-num{font-family:var(--mono);color:var(--gold-dim);font-size:.85rem;transition:color .3s}
+.svc:hover .svc-num{color:var(--gold)}
+.svc h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.25rem,2.4vw,1.7rem);margin-bottom:.4rem;transition:color .3s}
+.svc:hover h3{color:var(--gold-bright)}
+.svc p{color:var(--ink-dim);font-size:.88rem;max-width:640px}
+.svc-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+.tag{
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;color:var(--gold-dim);
+  border:1px solid var(--line);padding:.28rem .7rem;transition:.3s;
+}
+.svc:hover .tag{color:var(--gold);border-color:var(--gold-dim)}
+.svc-arrow{
+  font-family:var(--mono);color:var(--ink-faint);font-size:1.3rem;transition:.35s var(--ease);
+}
+.svc:hover .svc-arrow{color:var(--gold);transform:translateX(8px)}
+
+/* ---------- projects ---------- */
+.featured{
+  border:1px solid var(--line);background:var(--bg-2);padding:3rem;
+  display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;margin-bottom:2rem;position:relative;overflow:hidden;
+}
+.featured::before{
+  content:'';position:absolute;top:-120px;right:-120px;width:320px;height:320px;
+  background:radial-gradient(circle,rgba(212,175,55,.14),transparent 70%);pointer-events:none;
+}
+.badge{
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;
+  color:#0a0a0c;background:var(--gold);padding:.35rem .9rem;display:inline-block;margin-bottom:1.4rem;
+}
+.featured h3{font-family:var(--serif);font-size:clamp(1.8rem,3.6vw,2.7rem);font-weight:400;line-height:1.1}
+.featured h3 em{color:var(--gold);font-style:italic}
+.featured .tagline{
+  font-family:var(--serif);font-style:italic;color:var(--ink-dim);font-size:1.05rem;margin-top:.9rem;
+}
+.featured p.desc{color:var(--ink-dim);font-size:.94rem;margin-top:1.4rem;max-width:560px}
+.feat-metrics{display:flex;gap:0;margin-top:2.2rem;border:1px solid var(--line);flex-wrap:wrap}
+.feat-metrics div{flex:1;min-width:110px;padding:1.1rem;border-right:1px solid var(--line);text-align:center}
+.feat-metrics div:last-child{border-right:none}
+.feat-metrics b{font-family:var(--serif);font-size:1.6rem;color:var(--gold);display:block;font-weight:600}
+.feat-metrics small{font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;color:var(--ink-faint);text-transform:uppercase}
+.feat-code{
+  font-family:var(--mono);font-size:.72rem;color:var(--ink-faint);line-height:1.9;
+  border-left:1px solid var(--line);padding-left:1.5rem;align-self:center;
+}
+.feat-code .k{color:var(--gold)}
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.proj-card{
+  border:1px solid var(--line-soft);background:var(--bg-2);padding:2.4rem;
+  transition:transform .4s var(--ease),border-color .4s,box-shadow .4s;position:relative;overflow:hidden;
+}
+.proj-card::after{
+  content:'';position:absolute;bottom:0;left:0;width:100%;height:2px;
+  background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(0);transform-origin:left;
+  transition:transform .5s var(--ease);
+}
+.proj-card:hover{transform:translateY(-6px);border-color:var(--gold-dim);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.proj-card:hover::after{transform:scaleX(1)}
+.proj-card .pc-ico{
+  font-family:var(--mono);color:var(--gold);font-size:.7rem;letter-spacing:.24em;
+  border:1px solid var(--line);width:44px;height:44px;display:grid;place-items:center;margin-bottom:1.5rem;
+  transform:rotate(45deg);
+}
+.proj-card .pc-ico span{transform:rotate(-45deg)}
+.proj-card h4{font-family:var(--serif);font-size:1.45rem;font-weight:400;margin-bottom:.7rem}
+.proj-card p{color:var(--ink-dim);font-size:.88rem}
+.proj-card .pc-meta{
+  margin-top:1.6rem;font-family:var(--mono);font-size:.66rem;color:var(--gold-dim);
+  letter-spacing:.14em;display:flex;gap:1.4rem;flex-wrap:wrap;
+}
+
+/* ---------- certifications ---------- */
+#certifications{max-width:none;background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cert-inner{max-width:1280px;margin:0 auto}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.4rem}
+.cert{
+  border:1px solid var(--line-soft);background:var(--bg);padding:2rem 1.6rem;
+  transition:.35s var(--ease);position:relative;
+}
+.cert:hover{border-color:var(--gold-dim);transform:translateY(-5px)}
+.cert::before{
+  content:'◆';position:absolute;top:1.4rem;right:1.4rem;color:var(--line);font-size:.7rem;transition:.3s;
+}
+.cert:hover::before{color:var(--gold)}
+.cert .c-org{font-family:var(--mono);font-size:.6rem;letter-spacing:.24em;color:var(--gold-dim);text-transform:uppercase}
+.cert h4{font-family:var(--serif);font-size:1.2rem;font-weight:400;margin-top:.7rem;line-height:1.35}
+.cert p{color:var(--ink-faint);font-size:.8rem;margin-top:.6rem}
+
+/* ---------- experience ---------- */
+.timeline{position:relative;padding-left:2.2rem}
+.timeline::before{
+  content:'';position:absolute;left:6px;top:8px;bottom:8px;width:1px;
+  background:linear-gradient(var(--gold),var(--line-soft));
+}
+.tl-item{position:relative;padding-bottom:3.2rem}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{
+  content:'';position:absolute;left:-2.2rem;top:8px;width:13px;height:13px;
+  border:1px solid var(--gold);background:var(--bg);transform:rotate(45deg);
+}
+.tl-item::after{
+  content:'';position:absolute;left:calc(-2.2rem + 3.5px);top:11.5px;width:6px;height:6px;
+  background:var(--gold);transform:rotate(45deg);
+}
+.tl-date{font-family:var(--mono);font-size:.68rem;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
+.tl-item h3{font-family:var(--serif);font-size:1.5rem;font-weight:400;margin:.5rem 0 .2rem}
+.tl-item .tl-org{color:var(--ink-dim);font-size:.9rem}
+.tl-item p{color:var(--ink-dim);font-size:.9rem;margin-top:.9rem;max-width:620px}
+.tl-item ul{margin:.9rem 0 0 1.1rem;color:var(--ink-dim);font-size:.88rem}
+.tl-item li{margin-bottom:.4rem}
+.tl-item li::marker{content:'▸ ';color:var(--gold)}
+
+/* ---------- contact ---------- */
+#contact{max-width:none;padding-bottom:0}
+.contact-wrap{
+  max-width:1280px;margin:0 auto;border:1px solid var(--line);background:var(--bg-2);
+  padding:clamp(2.5rem,6vw,5rem);text-align:center;position:relative;overflow:hidden;
+}
+.contact-wrap::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(600px 300px at 50% 0%,rgba(212,175,55,.09),transparent 70%);pointer-events:none;
+}
+.contact-wrap .eyebrow{justify-content:center}
+.contact-wrap h2{
+  font-family:var(--serif);font-weight:300;font-size:clamp(2.2rem,5.5vw,4rem);
+  line-height:1.1;letter-spacing:-.01em;
+}
+.contact-wrap h2 em{color:var(--gold);font-style:italic}
+.contact-wrap>p{color:var(--ink-dim);max-width:560px;margin:1.6rem auto 0;font-size:.98rem}
+.contact-actions{display:flex;gap:1.2rem;justify-content:center;margin-top:3rem;flex-wrap:wrap}
+.contact-meta{
+  display:flex;gap:3rem;justify-content:center;margin-top:3.5rem;flex-wrap:wrap;
+  font-family:var(--mono);font-size:.72rem;color:var(--ink-faint);letter-spacing:.12em;
+}
+.contact-meta b{color:var(--gold);font-weight:400;display:block;font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;margin-bottom:.4rem}
+
+/* ---------- footer ---------- */
+footer{
+  margin-top:6rem;border-top:1px solid var(--line);padding:2.2rem 4vw;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
+  font-family:var(--mono);font-size:.68rem;color:var(--ink-faint);letter-spacing:.14em;
+}
+footer .sig{color:var(--gold)}
+footer a{color:var(--ink-dim);text-decoration:none;transition:color .3s}
+footer a:hover{color:var(--gold)}
+
+/* ---------- scroll reveal ---------- */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal[data-delay="1"]{transition-delay:.12s}
+.reveal[data-delay="2"]{transition-delay:.24s}
+.reveal[data-delay="3"]{transition-delay:.36s}
+.reveal[data-delay="4"]{transition-delay:.48s}
+.reveal[data-delay="5"]{transition-delay:.6s}
+
+/* ---------- marquee ---------- */
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1.2rem 0;max-width:none;background:var(--bg)}
+.marquee-track{display:flex;gap:3rem;width:max-content;animation:scrollX 26s linear infinite;font-family:var(--mono);font-size:.75rem;letter-spacing:.3em;color:var(--gold-dim);text-transform:uppercase;white-space:nowrap}
+@keyframes scrollX{to{transform:translateX(-50%)}}
+
+@media (max-width:960px){
+  .hero-inner{grid-template-columns:1fr;gap:3rem}
+  .terminal{max-width:520px}
+  .about-grid,.featured{grid-template-columns:1fr}
+  .feat-code{border-left:none;border-top:1px solid var(--line);padding:1.5rem 0 0}
+  .proj-grid{grid-template-columns:1fr}
+  .featured{padding:2rem}
+}
+@media (max-width:720px){
+  section{padding:5.5rem 5vw}
+  .nav-links,.nav-cta{display:none}
+  .burger{display:block}
+  .svc{grid-template-columns:44px 1fr;gap:1.2rem}
+  .svc-arrow{display:none}
+  .hero-stats{grid-template-columns:1fr 1fr 1fr}
+  .fact{flex-direction:column;gap:.3rem}
+  .fact span{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
 </head>
 <body>
-<div class="top-strip"></div>
-<header class="nav-shell">
-<a class="brand" href="#top"><span class="monogram">JS</span><span>Juraij <b>Sadaqat</b></span></a>
-<nav class="nav-links" id="navLinks"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#contact">Contact</a></nav>
-<div class="nav-actions"><button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle light theme">◐</button><a class="btn btn-gold btn-small" href="https://www.fiverr.com/s/K332K9Y" target="_blank" rel="noopener">Hire me ↗</a><button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button></div>
-</header>
-<main id="top">
-<section class="hero wrap">
-<div class="hero-copy">
-<p class="eyebrow"><span class="dot"></span> WEB APP PENTESTING · OPEN TO CLIENTS</p>
-<p class="hero-kicker">HUNTING ACCESS-CONTROL BUGS BEFORE ATTACKERS DO</p>
-<h1>Juraij<br><span>Sadaqat.</span></h1>
-<p class="role-chip">&gt;_ Web Application Penetration Tester</p>
-<p class="hero-lede">I test systems the way real attackers probe them — then document exactly how to defend them, with evidence and clear fixes.</p>
-<div class="hero-actions"><a class="btn btn-gold" href="#projects">View my work ↗</a><a class="btn btn-glass" href="mailto:juraijmughal378@gmail.com">Email me</a></div>
-<div class="principles"><div><span>01</span><b>PROOF FIRST</b></div><div><span>02</span><b>CLEAN REPORTS</b></div><div><span>03</span><b>DATA PROTECTED</b></div></div>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+<canvas id="particles"></canvas>
+
+<nav id="nav">
+  <a href="#hero" class="brand"><span class="glyph"><span>D</span></span>DR4G0N<em>_J</em></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#experience">Experience</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Engage</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <span class="mm-tag">// Navigation</span>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#projects">Projects</a>
+  <a href="#certifications">Certifications</a>
+  <a href="#experience">Experience</a>
+  <a href="#contact" style="color:var(--gold)">Contact</a>
 </div>
-<div class="orb-stage" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orb"><span>JS</span><small>BUILD / TEST / PROVE</small></div><span class="float-tag tag-a">BOLA · API SECURITY</span><span class="float-tag tag-b">OWASP TOP 10</span><span class="float-tag tag-c">AVAILABLE TO TEST</span><span class="float-tag tag-d">DIGITAL CRAFT · 2026</span></div>
-<a class="scroll-cue" href="#about">SCROLL TO DISCOVER ↓</a>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section id="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="hero-eyebrow">Web Application Penetration Tester · Bug Bounty Hunter</span>
+      <h1>
+        <span class="h-sub">Hello, I am</span>
+        <span class="h-name">Juraij Sadaqat</span>
+        <span class="h-sub">aka <b style="color:var(--gold);font-weight:500">Dr4g0n J</b> — hunting vulnerabilities from Muzaffarabad, Pakistan</span>
+      </h1>
+      <p class="motto">// <b>Hunt the monsters, become the dragon.</b></p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn btn-solid">View Arsenal →</a>
+        <a href="#contact" class="btn btn-ghost">Request an Audit</a>
+      </div>
+    </div>
+    <div class="terminal">
+      <div class="term-bar"><i></i><i></i><i></i><span>dr4g0n@hunt:~/ops</span></div>
+      <div class="term-body">
+        <div><span class="p">$</span> whoami</div>
+        <div>dr4g0n_j · juraij sadaqat</div>
+        <div><span class="p">$</span> ./hunt --target production --mode thorough</div>
+        <div><span class="ok">[✓]</span> recon complete · 0 noise</div>
+        <div><span class="warn">[!]</span> BOLA detected · evidence captured</div>
+        <div><span class="ok">[✓]</span> report delivered · fixes verified</div>
+        <div><span class="p">$</span> <span id="typed"></span><span class="caret"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat"><div class="num" data-count="2511">0</div><div class="lbl">Automated Access-Control Tests</div></div>
+    <div class="stat"><div class="num" data-count="92">0</div><div class="lbl">CLI Commands in B0LA-HUNT3R</div></div>
+    <div class="stat"><div class="num" data-count="99.5" data-suffix="%">0</div><div class="lbl">Code Coverage</div></div>
+  </div>
+
+  <div class="scroll-hint">Scroll</div>
 </section>
 
-<section class="section wrap" id="about">
-<p class="eyebrow">01 / A LITTLE ABOUT ME</p><h2>Driven by curiosity.<br><span>Defined by evidence.</span></h2>
-<div class="about-grid">
-<figure class="portrait-card"><img src="https://github.com/juraijmughal378-png.png" alt="Juraij Sadaqat hacker-style portrait"><figcaption><b>JURAIJ SADAQAT</b><span>WEB APP PENTESTER</span></figcaption></figure>
-<div class="about-copy">
-<p class="intro-statement">I’m <span>Juraij Sadaqat</span>, a cybersecurity freelancer and BSCS student building practical tools for access-control testing.</p>
-<p>Trained as a Red Team Intern at Cyberster, I work across web application penetration testing, API security, OSINT reconnaissance and digital forensics. My flagship project, B0LA-HUNT3R, is built around one rule: a signal is not a finding until deterministic proof confirms it.</p>
-<div class="credential-row"><span class="credential-icon">✳</span><div><small>EDUCATION</small><b>BS Computer Science · UAJK</b></div></div>
-<div class="stats-row"><div><strong>514</strong><span>B0LA-HUNT3R GO TESTS</span></div><div><strong>31</strong><span>CLI COMMANDS</span></div><div><strong>3</strong><span>FIVERR SERVICES</span></div></div>
-<p class="fine-note">All testing shown here was performed in isolated labs or on explicitly authorized targets.</p>
-</div></div>
-</section>
-
-<section class="section wrap" id="skills">
-<p class="eyebrow">02 / MY TOOLKIT</p><h2>Tools for turning<br><span>signals into proof.</span></h2>
-<p class="section-lede">A growing toolkit across offensive security, automation and forensic investigation.</p>
-<div class="skills-grid">
-<div class="orbital" aria-hidden="true"><div class="orbital-ring ring-1"></div><div class="orbital-ring ring-2"></div><div class="orbital-core">SEC<br><small>TEST · PROVE</small></div><span class="bubble b1">BURP</span><span class="bubble b2">GO</span><span class="bubble b3">PYTHON</span><span class="bubble b4">NMAP</span><span class="bubble b5">WIRESHARK</span><span class="bubble b6">AUTOPSY</span></div>
-<div class="skill-cards">
-<article class="skill-card"><span>01</span><h3>Web &amp; API security</h3><a href="#projects">↗</a><div class="chips"><i>OWASP Top 10</i><i>BOLA / IDOR</i><i>SQLi</i><i>XSS</i><i>CSRF</i></div><div class="meter"><em style="width:88%"></em></div></article>
-<article class="skill-card"><span>02</span><h3>Recon &amp; automation</h3><a href="#projects">↗</a><div class="chips"><i>OSINT</i><i>Go</i><i>Python</i><i>Subdomains</i><i>CVE intel</i></div><div class="meter"><em style="width:82%"></em></div></article>
-<article class="skill-card"><span>03</span><h3>Forensics &amp; reporting</h3><a href="#proof">↗</a><div class="chips"><i>Autopsy</i><i>NetworkMiner</i><i>JADX</i><i>PCAP</i><i>Fix reports</i></div><div class="meter"><em style="width:78%"></em></div></article>
-</div></div>
-</section>
-
-<section class="section wrap" id="projects">
-<p class="eyebrow">03 / SELECTED WORK</p><h2>Ideas made<br><span>tangible.</span></h2>
-<p class="section-lede">Flagship tools, client services and lab work — each with a clear purpose and documented evidence.</p>
-<div class="project-tools"><label class="search-pill"><span>⌕</span><input id="projectSearch" type="search" placeholder="Search projects, tools or services"></label>
-<div class="filters"><button class="active" data-filter="all" type="button">All</button><button data-filter="tools" type="button">Tools</button><button data-filter="services" type="button">Services</button><button data-filter="labs" type="button">Labs</button></div></div>
-<div class="project-grid" id="projectGrid">
-<article class="project-card" data-category="tools" data-search="bola hunt3r go api access control calibration"><div class="project-cover cover-gold"><span>01 / FLAGSHIP</span><strong>PROOF<br>BEFORE<br>FINDINGS</strong><small>GO · API SECURITY</small></div><p class="project-meta">SECURITY TOOL <span class="status">IN DEVELOPMENT</span></p><h3>B0LA-HUNT3R</h3><p>Verification-first BOLA and access-control testing agent. Current build: 514 Go tests, 31 CLI commands and lab calibration scorecards.</p><div class="chips"><i>Go</i><i>BOLA</i><i>Calibration</i></div><footer><span>Signals are not findings</span><a href="https://github.com/juraijmughal378-png/b0la-hunt3r" target="_blank" rel="noopener">GitHub ↗</a></footer></article>
-<article class="project-card" data-category="tools" data-search="recon toolkit osint python subdomains"><div class="project-cover"><img src="assets/cover-recon.png" alt="Recon Toolkit cover"><span>02 / OSINT</span></div><p class="project-meta">RECON TOOL <span class="status">OPEN SOURCE</span></p><h3>Recon Toolkit Pro</h3><p>Automated OSINT and attack-surface intelligence with 10 modules, CVE correlation and HTML, JSON and Markdown reporting.</p><div class="chips"><i>Python</i><i>OSINT</i><i>CLI</i></div><footer><span>Attack-surface mapping</span><a href="https://github.com/juraijmughal378-png/recon-toolkit" target="_blank" rel="noopener">GitHub ↗</a></footer></article>
-<article class="project-card" data-category="tools" data-search="http auditor ultra headers tls waf python"><div class="project-cover"><img src="assets/cover-http.png" alt="HTTP Auditor Ultra cover"><span>03 / AUDIT</span></div><p class="project-meta">HTTP AUDITOR <span class="status">v5.3.0</span></p><h3>HTTP Auditor Ultra</h3><p>Async HTTP auditing framework with TLS, WAF, security-header scoring and SARIF, JSON, CSV and HTML reports. 114-test suite.</p><div class="chips"><i>Python</i><i>AsyncIO</i><i>SARIF</i></div><footer><span>Authorized assessments</span><a href="https://github.com/juraijmughal378-png/http-auditor-ultra" target="_blank" rel="noopener">GitHub ↗</a></footer></article>
-<article class="project-card" data-category="services" data-search="fiverr web application penetration testing owasp"><div class="project-cover cover-indigo"><span>04 / SERVICE</span><strong>WEB APP<br>PENTEST</strong><small>$20 · 2-DAY DELIVERY</small></div><p class="project-meta">FIVERR SERVICE <span class="status">LIVE</span></p><h3>Web Application Penetration Testing</h3><p>Manual OWASP Top 10 testing for SQL injection, XSS, CSRF, IDOR and API security, with fix recommendations.</p><div class="chips"><i>OWASP</i><i>API</i><i>Report</i></div><footer><span>Fixed price</span><a href="https://www.fiverr.com/s/K332K9Y" target="_blank" rel="noopener">Order ↗</a></footer></article>
-<article class="project-card" data-category="services" data-search="fiverr wireshark pcap arp spoofing"><div class="project-cover cover-plum"><span>05 / SERVICE</span><strong>PCAP<br>ANALYSIS</strong><small>$20 · 2-DAY DELIVERY</small></div><p class="project-meta">FIVERR SERVICE <span class="status">LIVE</span></p><h3>Wireshark PCAP Analysis</h3><p>Packet-capture investigation for ARP spoofing, suspicious traffic and attack traces, explained in a clear report.</p><div class="chips"><i>Wireshark</i><i>PCAP</i><i>Network</i></div><footer><span>Evidence screenshots</span><a href="https://www.fiverr.com/s/EmrW1oK" target="_blank" rel="noopener">Order ↗</a></footer></article>
-<article class="project-card" data-category="services" data-search="fiverr digital forensics autopsy networkminer jadx"><div class="project-cover cover-olive"><span>06 / SERVICE</span><strong>DIGITAL<br>FORENSICS</strong><small>$20 · 3-DAY DELIVERY</small></div><p class="project-meta">FIVERR SERVICE <span class="status">LIVE</span></p><h3>Digital Forensics</h3><p>Disk and Android evidence analysis with Autopsy, NetworkMiner and JADX, documented with evidence screenshots.</p><div class="chips"><i>Autopsy</i><i>JADX</i><i>DFIR</i></div><footer><span>Deleted files · traces</span><a href="https://www.fiverr.com/s/K3wNmqV" target="_blank" rel="noopener">Order ↗</a></footer></article>
-<article class="project-card" data-category="labs" data-search="ctf second place xss idor otp"><div class="project-cover"><img src="assets/ctf-scoreboard.jpg" alt="CTF scoreboard"><span>07 / COMPETITION</span></div><p class="project-meta">CTF <span class="status">2ND PLACE</span></p><h3>CTF Challenge — 2,000 Points</h3><p>Finished second in a live web-security CTF covering XSS, OTP bypass, IDOR, cookie theft and authentication flaws.</p><div class="chips"><i>CTF</i><i>XSS</i><i>IDOR</i></div><footer><span>50 points from first</span><a href="https://www.linkedin.com/in/juraij-sadaqat-b92a4939a/" target="_blank" rel="noopener">LinkedIn ↗</a></footer></article>
-<article class="project-card" data-category="labs" data-search="cyberster red team capstone kill chain mitre"><div class="project-cover cover-red"><span>08 / INTERNSHIP</span><strong>RED TEAM<br>CAPSTONE</strong><small>LAB ONLY · MITRE ATT&amp;CK</small></div><p class="project-meta">CYBERSTER <span class="status">COMPLETED</span></p><h3>Full Kill-Chain Capstone</h3><p>Week-12 attack simulation across Windows, Linux, Active Directory and AWS with remediation roadmap. Isolated lab only.</p><div class="chips"><i>Red Team</i><i>MITRE</i><i>CVSS</i></div><footer><span>Boardroom-ready report</span><a href="https://github.com/juraijmughal378-png/Cyberster-Red-Team-Internship-Week-12-Capstone-project" target="_blank" rel="noopener">GitHub ↗</a></footer></article>
-</div><p class="empty-state" id="emptyState" hidden>No matching work found.</p>
-</section>
-
-<section class="section wrap" id="opensource">
-<p class="eyebrow">GITHUB / OPEN SOURCE</p><h2>Code in<br><span>the open.</span></h2><p class="section-lede">Public tools, research identifiers and a live contribution record.</p>
-<div class="repo-grid">
-<a class="repo-card" href="https://github.com/juraijmughal378-png/b0la-hunt3r" target="_blank" rel="noopener"><small>GO · FLAGSHIP</small><h3>b0la-hunt3r</h3><p>Verification-first BOLA testing agent.</p><span>View repository ↗</span></a>
-<a class="repo-card" href="https://github.com/juraijmughal378-png/recon-toolkit" target="_blank" rel="noopener"><small>PYTHON · OSINT</small><h3>recon-toolkit</h3><p>Attack-surface intelligence platform.</p><span>View repository ↗</span></a>
-<a class="repo-card" href="https://github.com/juraijmughal378-png/http-auditor-ultra" target="_blank" rel="noopener"><small>PYTHON · AUDIT</small><h3>http-auditor-ultra</h3><p>HTTP security auditing framework.</p><span>View repository ↗</span></a>
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>OWASP TOP 10</span><span>◆</span><span>BOLA / IDOR</span><span>◆</span><span>SQL INJECTION</span><span>◆</span><span>XSS</span><span>◆</span><span>CSRF</span><span>◆</span><span>API SECURITY</span><span>◆</span><span>DIGITAL FORENSICS</span><span>◆</span><span>BUG BOUNTY</span><span>◆</span>
+  </div>
 </div>
-<img class="contribution-graph" src="https://raw.githubusercontent.com/juraijmughal378-png/juraijmughal378-png/output/galaga-contribution-graph-dark.svg" alt="GitHub contribution graph" loading="lazy">
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="sec-head reveal">
+    <span class="sec-index">01</span>
+    <h2 class="sec-title">The <em>Hunter</em></h2>
+    <span class="sec-rule"></span>
+  </div>
+  <div class="about-grid">
+    <div class="reveal">
+      <p class="about-lede">I break web applications <em>before criminals do</em> — then hand developers a precise map of every weakness and exactly how to seal it.</p>
+      <div class="about-facts">
+        <div class="fact"><b>Alias</b><span>Dr4g0n J</span></div>
+        <div class="fact"><b>Base</b><span>Muzaffarabad, Azad Kashmir, Pakistan</span></div>
+        <div class="fact"><b>Focus</b><span>Web App Pentesting · Bug Bounty · Forensics</span></div>
+        <div class="fact"><b>Doctrine</b><span>Signals are cheap. Findings need evidence.</span></div>
+      </div>
+    </div>
+    <div class="about-body reveal" data-delay="1">
+      <p>I'm <strong>Juraij Sadaqat</strong>, a web application penetration tester and bug bounty hunter operating under the handle <strong>Dr4g0n J</strong>. My work lives in the space where application logic fails — access controls that leak, APIs that trust too much, and input fields that were never meant to be asked hard questions.</p>
+      <p>I specialize in <strong>verification-first testing</strong>: every finding I report is backed by reproducible evidence, impact analysis, and a concrete remediation path. No scanner noise, no copy-paste reports — just confirmed vulnerabilities and engineering-grade fix recommendations.</p>
+      <p>From OWASP Top 10 assessments to deep BOLA/IDOR hunts across complex API surfaces, I approach every target the way an attacker would — methodically, patiently, and with zero assumptions.</p>
+    </div>
+  </div>
 </section>
 
-<section class="section wrap" id="journey">
-<p class="eyebrow">04 / THE JOURNEY</p><h2>Always learning.<br><span>Always building.</span></h2>
-<div class="journey-list">
-<article><span>01</span><div><small>INTERNSHIP · MAR–MAY 2026</small><h3>Cyberster Red Team</h3><p>Recon, vulnerability assessment, Burp Suite testing, Wireshark analysis and technical reporting.</p></div><b>↗</b></article>
-<article><span>02</span><div><small>EXPERIENCE · NOV 2025–JAN 2026</small><h3>AJK IT Excellence Centre</h3><p>Web and system assessments, OSINT, automation scripts, malware workflow and APK investigation.</p></div><b>↗</b></article>
-<article><span>03</span><div><small>EDUCATION · 2025–2029</small><h3>BS Computer Science, UAJK</h3><p>Building foundations in computer science while shipping open-source security tools.</p></div><b>↗</b></article>
-<article><span>04</span><div><small>NEXT CHAPTER</small><h3>B0LA-HUNT3R v1.0</h3><p>Deterministic replay proof, evidence packs and a public benchmark against established tooling.</p></div><b>↗</b></article>
-</div>
+<!-- ============ SERVICES ============ -->
+<section id="services">
+  <div class="services-inner">
+    <div class="sec-head reveal">
+      <span class="sec-index">02</span>
+      <h2 class="sec-title">Services &amp; <em>Capabilities</em></h2>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="svc-list">
+      <div class="svc reveal">
+        <span class="svc-num">/01</span>
+        <div>
+          <h3>Web Application Penetration Testing</h3>
+          <p>Full-scope manual + automated testing of web applications — authentication, session management, business logic, and everything an attacker would probe.</p>
+          <div class="svc-tags"><span class="tag">Manual + Automated</span><span class="tag">Business Logic</span><span class="tag">Auth &amp; Session</span></div>
+        </div>
+        <span class="svc-arrow">→</span>
+      </div>
+      <div class="svc reveal">
+        <span class="svc-num">/02</span>
+        <div>
+          <h3>OWASP Top 10 Vulnerability Assessment</h3>
+          <p>Systematic coverage of the OWASP Top 10 — from broken access control and injection to SSRF and security misconfiguration — with severity-rated findings.</p>
+          <div class="svc-tags"><span class="tag">A01–A10</span><span class="tag">CVSS Scoring</span><span class="tag">Risk-Rated</span></div>
+        </div>
+        <span class="svc-arrow">→</span>
+      </div>
+      <div class="svc reveal">
+        <span class="svc-num">/03</span>
+        <div>
+          <h3>API Security Testing</h3>
+          <p>Deep testing of REST and GraphQL APIs — object-level authorization flaws, rate limiting, token handling, and hidden endpoints that scanners miss.</p>
+          <div class="svc-tags"><span class="tag">REST / GraphQL</span><span class="tag">BOLA</span><span class="tag">Rate Limiting</span></div>
+        </div>
+        <span class="svc-arrow">→</span>
+      </div>
+      <div class="svc reveal">
+        <span class="svc-num">/04</span>
+        <div>
+          <h3>SQLi · XSS · CSRF · IDOR Testing</h3>
+          <p>Precision testing for the classic killers — injection, cross-site scripting, cross-site request forgery, and insecure direct object references — with proof-of-concept exploits.</p>
+          <div class="svc-tags"><span class="tag">PoC Exploits</span><span class="tag">Manual Crafting</span><span class="tag">PoC Verified</span></div>
+        </div>
+        <span class="svc-arrow">→</span>
+      </div>
+      <div class="svc reveal">
+        <span class="svc-num">/05</span>
+        <div>
+          <h3>Bug Bounty Hunting</h3>
+          <p>Continuous vulnerability discovery across public and private bounty programs — high-signal, high-impact reports that triage teams actually love to receive.</p>
+          <div class="svc-tags"><span class="tag">Public Programs</span><span class="tag">High Impact</span><span class="tag">Clean Reports</span></div>
+        </div>
+        <span class="svc-arrow">→</span>
+      </div>
+      <div class="svc reveal">
+        <span class="svc-num">/06</span>
+        <div>
+          <h3>Digital Forensics</h3>
+          <p>Post-incident investigation and evidence analysis — reconstructing what happened, how it happened, and what needs to change so it never happens again.</p>
+          <div class="svc-tags"><span class="tag">Incident Response</span><span class="tag">Evidence Analysis</span><span class="tag">Root Cause</span></div>
+        </div>
+        <span class="svc-arrow">→</span>
+      </div>
+    </div>
+    <p class="reveal" style="margin-top:2.5rem;font-family:var(--mono);font-size:.78rem;color:var(--ink-faint)">// Every engagement closes with a detailed report and prioritized fix recommendations.</p>
+  </div>
 </section>
 
-<section class="section wrap" id="proof">
-<p class="eyebrow">05 / PROOF &amp; CREDENTIALS</p><h2>Evidence over<br><span>claims.</span></h2>
-<div class="proof-grid">
-<div class="proof-card"><h3>Credentials</h3><div class="chips"><i>CEH</i><i>ISC2 Candidate</i><i>OPSWAT ICIP</i><i>Cisco Ethical Hacker</i><i>CPA</i><i>CCEP</i><i>SQL Injection</i><i>Digital Forensics</i></div><a href="https://www.linkedin.com/in/juraij-sadaqat-b92a4939a/details/certifications/" target="_blank" rel="noopener">See credentials on LinkedIn ↗</a></div>
-<div class="proof-card"><h3>Research</h3><p>ORCID-linked work with Zenodo DOIs for B0LA-HUNT3R, HTTP Auditor Ultra and Recon Toolkit.</p><a href="https://orcid.org/0009-0001-6894-9007" target="_blank" rel="noopener">Open ORCID ↗</a></div>
-<figure class="proof-image"><img src="assets/sample-owasp-findings.jpg" alt="Sample security report findings page" loading="lazy"><figcaption>Sample report evidence — lab targets only</figcaption></figure>
-<figure class="proof-image"><img src="assets/fx-autopsy-encoded.jpg" alt="Autopsy forensic evidence screenshot" loading="lazy"><figcaption>Digital forensics lab evidence</figcaption></figure>
-</div>
+<!-- ============ PROJECTS ============ -->
+<section id="projects">
+  <div class="sec-head reveal">
+    <span class="sec-index">03</span>
+    <h2 class="sec-title">The <em>Arsenal</em></h2>
+    <span class="sec-rule"></span>
+  </div>
+
+  <div class="featured reveal">
+    <div>
+      <span class="badge">Flagship · Built in Go</span>
+      <h3>B0LA-HUNT3R <em>— Access Control Testing Agent</em></h3>
+      <p class="tagline">"Signals are cheap. Findings need evidence."</p>
+      <p class="desc">A verification-first BOLA and access-control testing agent that doesn't just flag anomalies — it proves them. 2,511 embedded test cases and 92 CLI commands systematically hunt broken object-level authorization across APIs and web apps, filtering scanner noise down to court-grade, reproducible evidence.</p>
+      <div class="feat-metrics">
+        <div><b data-count="2511">0</b><small>Tests Embedded</small></div>
+        <div><b data-count="92">0</b><small>CLI Commands</small></div>
+        <div><b data-count="99.5" data-suffix="%">0</b><small>Coverage</small></div>
+      </div>
+    </div>
+    <div class="feat-code">
+      <div><span class="k">$</span> bola-hunter --target api.example.com</div>
+      <div><span class="k">[✓]</span> 2511 tests armed</div>
+      <div><span class="k">[✓]</span> role matrix mapped</div>
+      <div><span class="k">[!]</span> BOLA @ /v1/orders/{id}</div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;evidence: replay-confirmed</div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;impact: cross-tenant data</div>
+      <div><span class="k">[✓]</span> report.md generated</div>
+    </div>
+  </div>
+
+  <div class="proj-grid">
+    <div class="proj-card reveal">
+      <div class="pc-ico"><span>HA</span></div>
+      <h4>HTTP Auditor Ultra v5.3.0</h4>
+      <p>A surgical auditor for web security headers and server configuration. Parses, scores, and explains every header — then tells you exactly what to change and why it matters.</p>
+      <div class="pc-meta"><span>SECURITY HEADERS</span><span>CONFIG AUDIT</span><span>v5.3.0</span></div>
+    </div>
+    <div class="proj-card reveal" data-delay="1">
+      <div class="pc-ico"><span>RT</span></div>
+      <h4>Recon Toolkit v2.0</h4>
+      <p>Reconnaissance automation that maps the attack surface before the hunt begins — subdomains, endpoints, technologies, and exposure, consolidated into one clean operational picture.</p>
+      <div class="pc-meta"><span>RECON</span><span>AUTOMATION</span><span>v2.0</span></div>
+    </div>
+  </div>
 </section>
 
-<section class="section wrap" id="contact">
-<div class="contact-panel">
-<p class="eyebrow centered">06 / CONTACT</p><h2>Let’s secure<br><span>something real.</span></h2>
-<p>Have a web app, API or packet capture that needs a careful look? Send the scope and I’ll reply with the next step.</p>
-<div class="contact-cards">
-<a href="mailto:juraijmughal378@gmail.com"><small>EMAIL</small><b>juraijmughal378@gmail.com</b><span>↗</span></a>
-<a href="https://github.com/juraijmughal378-png" target="_blank" rel="noopener"><small>GITHUB</small><b>juraijmughal378-png</b><span>↗</span></a>
-<a href="https://www.linkedin.com/in/juraij-sadaqat-b92a4939a/" target="_blank" rel="noopener"><small>LINKEDIN</small><b>Juraij Sadaqat</b><span>↗</span></a>
-</div>
-<form id="contactForm"><input id="contactName" type="text" placeholder="Your name" autocomplete="name" required><input id="contactEmail" type="email" placeholder="Your email" autocomplete="email" required><textarea id="contactMessage" rows="5" placeholder="Tell me about the target, scope and timeline" required></textarea><button class="btn btn-gold" type="submit">Send message ↗</button><small>This opens your email app with the message prepared. No data is stored on this site.</small></form>
-</div>
+<!-- ============ CERTIFICATIONS ============ -->
+<section id="certifications">
+  <div class="cert-inner">
+    <div class="sec-head reveal">
+      <span class="sec-index">04</span>
+      <h2 class="sec-title">Certified <em>Credentials</em></h2>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="cert-grid">
+      <div class="cert reveal"><span class="c-org">EC-Council</span><h4>Certified Ethical Hacker (CEH)</h4><p>Offensive security methodology &amp; tooling</p></div>
+      <div class="cert reveal" data-delay="1"><span class="c-org">ISC2</span><h4>ISC2 Candidate</h4><p>Pathway toward CISSP-class credentialing</p></div>
+      <div class="cert reveal" data-delay="2"><span class="c-org">OPSWAT</span><h4>ICIP — Critical Infrastructure Protection</h4><p>Industrial &amp; critical systems security</p></div>
+      <div class="cert reveal" data-delay="3"><span class="c-org">Cisco</span><h4>Cisco Ethical Hacker</h4><p>Network-centric offensive techniques</p></div>
+      <div class="cert reveal" data-delay="4"><span class="c-org">Cyberster</span><h4>Plus Elite Cyber Security Cohort</h4><p>Advanced red-team training program</p></div>
+    </div>
+  </div>
 </section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience">
+  <div class="sec-head reveal">
+    <span class="sec-index">05</span>
+    <h2 class="sec-title">Field <em>Record</em></h2>
+    <span class="sec-rule"></span>
+  </div>
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <span class="tl-date">Mar 2026 — May 2026</span>
+      <h3>Red Team Cybersecurity Intern</h3>
+      <p class="tl-org">Cyberster · Red Team Operations</p>
+      <p>Operated within a structured red-team cadence, emulating real adversaries against live targets under supervision of senior operators.</p>
+      <ul>
+        <li>Executed adversary-emulation exercises across web and network surfaces</li>
+        <li>Identified and documented exploitable vulnerabilities with full evidence chains</li>
+        <li>Contributed findings to reports with remediation guidance for blue-team handoff</li>
+      </ul>
+    </div>
+    <div class="tl-item reveal" data-delay="1">
+      <span class="tl-date">Education</span>
+      <h3>Bachelor of Science in Computer Science</h3>
+      <p class="tl-org">University of Azad Jammu and Kashmir</p>
+      <p>Foundations in systems, networking, and software engineering — the substrate under everything I break and defend.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="contact-wrap reveal">
+    <span class="eyebrow">// Final Transmission</span>
+    <h2>Your application has <em>unknown weaknesses</em>.<br/>Let's find them first.</h2>
+    <p>Whether it's a pre-launch pentest, an OWASP Top 10 assessment, a bug bounty program, or a post-incident forensic review — I deliver evidence-backed findings and fixes that stick.</p>
+    <div class="contact-actions">
+      <a href="mailto:juraijmughal378@gmail.com?subject=Security%20Engagement%20—%20Dr4g0n%20J" class="btn btn-solid">Initiate Engagement →</a>
+      <a href="#projects" class="btn btn-ghost">Review the Arsenal</a>
+    </div>
+    <div class="contact-meta">
+      <div><b>Signal</b>juraijmughal378@gmail.com</div>
+      <div><b>Base</b>Muzaffarabad · AJK · Pakistan</div>
+      <div><b>Status</b>Open to engagements</div>
+    </div>
+  </div>
+</section>
+
 </main>
-<footer class="wrap"><div><b>JS · Juraij Sadaqat</b><span>Hunt the monsters, become the dragon.</span></div><nav><a href="https://github.com/juraijmughal378-png" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/juraij-sadaqat-b92a4939a/" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/juraijmughal_78" target="_blank" rel="noopener">X</a><a href="#top">Back to top ↑</a></nav><small>© 2026 Juraij Sadaqat · Muzaffarabad, Azad Kashmir</small></footer>
-<script src="script.js"></script>
-</body></html>
+
+<footer>
+  <span class="sig">DR4G0N_J //</span>
+  <span>Hunt the monsters, become the dragon.</span>
+  <span>© 2026 Juraij Sadaqat · Built with paranoia</span>
+</footer>
+
+<script>
+/* ---------- nav scroll state ---------- */
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), {passive:true});
+
+/* ---------- mobile menu ---------- */
+const burger = document.getElementById('burger');
+const mobileMenu = document.getElementById('mobileMenu');
+burger.addEventListener('click', () => {
+  burger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  burger.classList.remove('open'); mobileMenu.classList.remove('open');
+  document.body.style.overflow = '';
+}));
+
+/* ---------- scroll reveal ---------- */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---------- animated counters ---------- */
+const counterIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    counterIO.unobserve(e.target);
+    const el = e.target, target = parseFloat(el.dataset.count), suffix = el.dataset.suffix || '';
+    const isFloat = !Number.isInteger(target), dur = 1800, t0 = performance.now();
+    (function tick(now){
+      const p = Math.min((now - t0) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 4);
+      const val = target * eased;
+      el.textContent = (isFloat ? val.toFixed(1) : Math.round(val).toLocaleString()) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    })(t0);
+  });
+}, {threshold:.4});
+document.querySelectorAll('[data-count]').forEach(el => counterIO.observe(el));
+
+/* ---------- typed terminal line ---------- */
+const phrases = ['hunt --resume --silent', 'exfil nothing. report everything.', 'verify. document. remediate.', './become --the --dragon'];
+const typedEl = document.getElementById('typed');
+let pi = 0, ci = 0, deleting = false;
+(function type(){
+  const cur = phrases[pi];
+  typedEl.textContent = cur.slice(0, ci);
+  let delay = deleting ? 30 : 62;
+  if (!deleting && ci === cur.length) { delay = 2200; deleting = true; }
+  else if (deleting && ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; delay = 400; }
+  ci += deleting ? -1 : 1;
+  setTimeout(type, delay);
+})();
+
+/* ---------- gold particle field ---------- */
+const cv = document.getElementById('particles'), ctx = cv.getContext('2d');
+let W, H, parts = [];
+function resize(){
+  W = cv.width = innerWidth; H = cv.height = innerHeight;
+  parts = Array.from({length: Math.min(70, W / 18)}, () => ({
+    x: Math.random() * W, y: Math.random() * H,
+    r: Math.random() * 1.4 + .3,
+    vy: -(Math.random() * .3 + .08),
+    vx: (Math.random() - .5) * .12,
+    a: Math.random() * .5 + .1,
+    ph: Math.random() * Math.PI * 2
+  }));
+}
+resize(); addEventListener('resize', resize);
+(function loop(t){
+  ctx.clearRect(0, 0, W, H);
+  for (const p of parts) {
+    p.y += p.vy; p.x += p.vx; p.ph += .02;
+    if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+    ctx.globalAlpha = p.a * (0.6 + 0.4 * Math.sin(p.ph));
+    ctx.fillStyle = '#d4af37';
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+  }
+  requestAnimationFrame(loop);
+})();
+
+/* ---------- smooth anchor offset for fixed nav ---------- */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (!t) return;
+    e.preventDefault();
+    const y = t.getBoundingClientRect().top + scrollY - 64;
+    scrollTo({top: y, behavior: 'smooth'});
+  });
+});
+</script>
+</body>
+</html>

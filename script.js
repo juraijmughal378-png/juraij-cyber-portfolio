@@ -37,8 +37,8 @@
     camera.position.z = 9.5;
 
     var globe = new THREE.Group();
-    var R = 2.55;
-    globe.position.set(3.1, 0.35, -1.2);
+    var R = 3.05;
+    globe.position.set(0, 0.15, -1.2);
     scene.add(globe);
 
     // dark core sphere + gold wireframe shell
@@ -127,7 +127,7 @@
     // drag to rotate the globe
     var dragging = false, px = 0, py = 0, vx = 0.0035, vy = 0, rotX = 0.32, rotY = -1.15;
     canvas.style.pointerEvents = "auto";
-    addEventListener("pointerdown", function (e) { if (e.target === canvas) { dragging = true; px = e.clientX; py = e.clientY; } });
+    addEventListener("pointerdown", function (e) { if (window.scrollY < innerHeight * 0.85 && !e.target.closest("a,button,.nav")) { dragging = true; px = e.clientX; py = e.clientY; } });
     addEventListener("pointermove", function (e) {
       if (!dragging) return;
       vx = (e.clientX - px) * 0.00045; vy = (e.clientY - py) * 0.00045;
@@ -138,15 +138,19 @@
     addEventListener("pointerup", function () { dragging = false; });
 
     var scrollY = 0;
-    addEventListener("scroll", function () { scrollY = window.scrollY; }, { passive: true });
+    addEventListener("scroll", function () {
+      scrollY = window.scrollY;
+      var hud = document.getElementById("hud");
+      if (hud) hud.style.opacity = Math.max(0, 1 - scrollY / (innerHeight * 0.55));
+    }, { passive: true });
 
     function resize() {
       renderer.setSize(innerWidth, innerHeight);
       renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
       camera.aspect = innerWidth / innerHeight;
       camera.updateProjectionMatrix();
-      globe.position.x = innerWidth < 760 ? 0 : 3.1;
-      globe.position.y = innerWidth < 760 ? 1.6 : 0.35;
+      globe.position.x = 0;
+      globe.position.y = innerWidth < 760 ? 1.4 : 0.15;
     }
     addEventListener("resize", resize); resize();
 

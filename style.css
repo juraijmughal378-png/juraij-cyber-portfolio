@@ -69,3 +69,16 @@ footer{text-align:center;padding:34px 5vw;border-top:1px solid var(--line);color
 .reveal{opacity:0;transform:translateY(46px) rotateX(7deg)}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 @media (max-width:640px){.nav nav a{margin-left:12px;font-size:.82rem}.stat{min-width:140px;padding:16px 20px}}
+
+/* Moon Piano template: minimal HUD over full-screen 3D scene */
+#hud{position:fixed;inset:0;z-index:9;pointer-events:none;padding:96px 5vw 34px;display:flex;flex-direction:column;justify-content:space-between}
+.hud-title{font-family:Fraunces,serif;font-weight:900;font-size:clamp(1.9rem,4vw,3.2rem);letter-spacing:.04em;text-shadow:0 10px 34px rgba(0,0,0,.8)}
+.rule-line{width:64px;height:1px;background:var(--gold);border:none;margin:14px 0}
+.hud-sub{font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.28em;color:var(--muted)}
+.hud-prompt{align-self:center;font-family:"JetBrains Mono",monospace;font-size:.75rem;letter-spacing:.22em;color:rgba(243,234,210,.75);text-shadow:0 4px 18px rgba(0,0,0,.9)}
+.hud-br{align-self:flex-end;text-align:center;font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.22em;color:var(--gold2)}
+.hud-br .chev{display:block;font-size:1.25rem;animation:bounce 2s infinite}
+@keyframes bounce{0%,20%,50%,80%,100%{transform:translateY(0)}40%{transform:translateY(-8px)}60%{transform:translateY(-4px)}}
+.section{background:rgba(5,5,5,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(212,175,55,.14);border-radius:28px;margin-top:26px}
+.hero{padding-top:150px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.55) 100%)}

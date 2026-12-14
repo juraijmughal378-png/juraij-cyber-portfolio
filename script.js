@@ -227,3 +227,104 @@
     });
   }
 })();
+
+/* ---------- Gemini-reviewed upgrade: scramble, roles, terminal, tabs ---------- */
+(function () {
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var CHARS = "!<>-_\/[]{}=+*^?#01";
+
+  function scramble(el, finalText, dur) {
+    if (reduced) { el.textContent = finalText; return; }
+    var start = performance.now();
+    (function frame(now) {
+      var p = Math.min((now - start) / dur, 1);
+      var out = "";
+      for (var i = 0; i < finalText.length; i++) {
+        out += (i / finalText.length < p || finalText[i] === " ")
+          ? finalText[i] : CHARS[Math.floor(Math.random() * CHARS.length)];
+      }
+      el.textContent = out;
+      if (p < 1) requestAnimationFrame(frame);
+    })(start);
+  }
+
+  var roles = ["WEB APP PENTESTER", "BUG BOUNTY HUNTER", "API SECURITY TESTER",
+               "DIGITAL FORENSICS", "TOOL BUILDER — GO", "DR4G0N J"];
+  var roleEl = document.getElementById("roleRotator"), ri = 0;
+  if (roleEl) setInterval(function () {
+    ri = (ri + 1) % roles.length;
+    scramble(roleEl, roles[ri], 650);
+  }, 2600);
+
+  document.querySelectorAll(".card h3").forEach(function (h) {
+    h.addEventListener("pointerenter", function () { scramble(h, h.textContent, 500); });
+  });
+
+  var term = document.getElementById("proofTerminal");
+  if (term) {
+    var lines = [
+      ["dim", "$ b0la-hunt3r replay --owner alice --as bob --controls"],
+      ["", "[canary] marker planted for alice (hash 9f2c…a41b)"],
+      ["", "[replay] GET /api/orders/{id}  as bob → 200"],
+      ["", "[oracle] alice canary found in bob response @ $.note"],
+      ["", "[control] reflection check: clean · public baseline: clean"],
+      ["", "[replay] second clean run → CONFIRMED again"],
+      ["goldline", "[verdict] CONFIRMED BOLA — evidence pack written ✓"]
+    ];
+    var li = 0, started = false;
+    function typeLine() {
+      if (li >= lines.length) return;
+      var span = document.createElement("span");
+      if (lines[li][0]) span.className = lines[li][0];
+      term.appendChild(span);
+      var text = lines[li][1], ci = 0;
+      var iv = setInterval(function () {
+        span.textContent = text.slice(0, ++ci);
+        if (ci >= text.length) {
+          clearInterval(iv);
+          term.appendChild(document.createTextNode("\n"));
+          li++; setTimeout(typeLine, 260);
+        }
+      }, reduced ? 0 : 14);
+    }
+    new IntersectionObserver(function (e, obs) {
+      if (e[0].isIntersecting && !started) { started = true; typeLine(); obs.disconnect(); }
+    }, { threshold: 0.35 }).observe(term);
+  }
+
+  var domains = [
+    ["Web & API Security", "OWASP Top 10 testing with proof, not just signals.",
+     ["BOLA / IDOR", "SQL Injection", "XSS", "CSRF", "JWT Attacks", "GraphQL", "Mass Assignment", "Burp Suite"]],
+    ["Recon & OSINT", "Attack-surface mapping before the first request is fired.",
+     ["Subdomain Enum", "CVE Intel", "Nmap", "Recon Toolkit", "OSINT", "Fingerprinting"]],
+    ["Forensics & PCAP", "Evidence-grade analysis of disks, Android and network captures.",
+     ["Autopsy", "NetworkMiner", "JADX", "Wireshark", "PCAP Analysis", "MITM Detection"]],
+    ["Tool Building", "Security tools engineered like products: tests, coverage, docs.",
+     ["Go", "Python", "CLI Design", "Fuzzing", "SARIF Reports", "GitHub Actions"]],
+    ["Reporting", "Findings a client can act on: evidence, impact, exact fix.",
+     ["Fix Recommendations", "CVSS", "Evidence Packs", "Responsible Disclosure", "HTML/PDF Reports"]]
+  ];
+  var tabsEl = document.getElementById("skillTabs"), panel = document.getElementById("skillPanel");
+  if (tabsEl && panel) {
+    domains.forEach(function (d, i) {
+      var b = document.createElement("button");
+      b.className = "tab" + (i === 0 ? " active" : "");
+      b.textContent = d[0];
+      b.addEventListener("click", function () {
+        tabsEl.querySelectorAll(".tab").forEach(function (t) { t.classList.remove("active"); });
+        b.classList.add("active");
+        render(i);
+      });
+      tabsEl.appendChild(b);
+    });
+    function render(i) {
+      panel.innerHTML = "<h3>" + domains[i][0] + "</h3><p>" + domains[i][1] + "</p>" +
+        '<div class="chips">' + domains[i][2].map(function (c) {
+          return '<span class="chip">' + c + "</span>";
+        }).join("") + "</div>";
+      scramble(panel.querySelector("h3"), domains[i][0], 450);
+    }
+    render(0);
+  }
+})();

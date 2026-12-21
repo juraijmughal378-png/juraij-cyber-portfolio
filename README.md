@@ -1,72 +1,62 @@
-# Juraij Sadaqat — Cybersecurity Portfolio
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=170&section=header&text=CYBER%20PORTFOLIO&fontSize=36&fontColor=00ff9d&animation=fadeIn&fontAlignY=38&desc=Juraij%20Sadaqat%20Security%20Portfolio&descAlignY=58&descColor=ffffff" alt="CYBER PORTFOLIO"></p>
 
-Personal portfolio website for **Juraij Sadaqat**, Junior Penetration Tester.
-Built with semantic HTML, modern CSS, and vanilla JavaScript — **no build step, no framework, no dependencies to install.** It deploys to GitHub Pages as-is.
+<p align="center"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&duration=2600&pause=900&color=00FF9D&center=true&vCenter=true&width=640&lines=Learn.+Build.+Prove+it.;Findings+need+evidence+and+a+fix.;The+scanner+proposes.+The+evidence+disposes." alt="Typing SVG"></p>
 
-**Live site:** https://juraijmughal378-png.github.io/juraij-cyber-portfolio/
-**GitHub:** https://github.com/juraijmughal378-png
-**LinkedIn:** https://www.linkedin.com/in/juraij-sadaqat-b92a4939a/
-
-## Project structure
-
-```
-juraij-cyber-portfolio/
-├── index.html    # All content (semantic, accessible, SEO + Open Graph + JSON-LD)
-├── style.css     # Design system: dark theme, responsive, reduced-motion support
-├── script.js     # Mobile nav, reveal animations, live GitHub stats (public API)
-├── .nojekyll     # Tells GitHub Pages to serve files as-is
-└── README.md     # This file
+```mermaid
+flowchart LR
+  A["🎯 Target"] --> B["🛡️ Work"] --> C["📊 Evidence"] --> D["📄 Report + fix"]
 ```
 
-## Run locally
+| 🏷️ | 🏷️ |
+|---|---|
+| <img alt="Docs" src="https://img.shields.io/badge/Docs-3776AB?style=for-the-badge&logoColor=white"> | <a href="https://github.com/juraijmughal378-png/juraij-cyber-portfolio/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/juraijmughal378-png/juraij-cyber-portfolio?style=for-the-badge&color=yellow&logo=github&logoColor=black"></a> |
+| <img alt="Authorised only" src="https://img.shields.io/badge/Authorised%20targets-ONLY-critical?style=for-the-badge&logo=shield&logoColor=white"> | <img alt="Status" src="https://img.shields.io/badge/Status-Documented-brightgreen?style=for-the-badge"> |
 
-No build tools needed. Either:
+<p align="center"><a href="https://github.com/juraijmughal378-png/juraij-cyber-portfolio"><img height="150" src="https://github-readme-stats.vercel.app/api/pin/?username=juraijmughal378-png&repo=juraij-cyber-portfolio&theme=tokyonight&hide_border=true" alt="Repo stats"></a> <img height="150" src="https://github-readme-stats.vercel.app/api/top-langs/?username=juraijmughal378-png&layout=compact&theme=tokyonight&hide_border=true" alt="Top languages"></p>
+
+> [!IMPORTANT]
+> 🚦 **About:** Personal portfolio website for Juraij Sadaqat, Junior Penetration Tester.
+
+## 🤔 Why
+
+Personal portfolio website for Juraij Sadaqat, Junior Penetration Tester.
+
+**🐉 The scanner proposes. The evidence disposes.**
+
+## ✨ Highlights
+
+| | |
+|---|---|
+| 🛡️ | **Source: Deploy from a branch** |
+| 🔎 | **Branch: main · Folder: / (root)** |
+
+## 🚀 Quickstart
 
 ```bash
-# Option 1: just open the file
-open index.html        # macOS
-xdg-open index.html    # Linux
-
-# Option 2: local server (recommended — matches production)
-python3 -m http.server 8000
-# then visit http://localhost:8000
+git clone https://github.com/juraijmughal378-png/juraij-cyber-portfolio.git
 ```
 
-## Deploy to GitHub Pages (step by step)
+<details><summary>📄 Full report & links</summary>
 
-1. Push these files to the `main` branch of this repository
-   (`juraijmughal378-png/juraij-cyber-portfolio`).
-2. In the repo, go to **Settings → Pages**.
-3. Under **Build and deployment**, set:
-   - **Source:** Deploy from a branch
-   - **Branch:** `main` · Folder: `/ (root)`
-4. Click **Save**. GitHub publishes within ~1 minute at:
-   `https://juraijmughal378-png.github.io/juraij-cyber-portfolio/`
-5. Every future push to `main` redeploys automatically.
+- 🔗 [Repository](https://github.com/juraijmughal378-png/juraij-cyber-portfolio)
 
-No environment variables, secrets, or API tokens are used. The GitHub stats
-section calls the **public, unauthenticated GitHub API** from the visitor's
-browser and falls back to static numbers if the API rate limit is hit.
+</details>
 
-## Updating the portfolio
+## 🧭 Guardrails
 
-| What changed | Where to edit |
-|---|---|
-| Bio / About text | `index.html` → `#about` section |
-| New project | Copy a `.project-card` block in `#projects`, update title, description, tech tags, and GitHub link |
-| New job / education | Copy a `.timeline-item` block in `#experience` |
-| New certification | Copy a `.cert-card` block in `#certs` |
-| Skills | Edit the `.tags` lists in `#skills` |
-| Colors / fonts | CSS variables at the top of `style.css` (`:root`) |
-| Contact links | `#contact` section + footer in `index.html` + JSON-LD in `<head>` |
+> [!WARNING]
+> Lab / authorised targets only — written permission before testing anything you do not own.
 
-## Content policy
+- ✅ **Authorised targets only**
+- 🪪 **Honest evidence** — results labelled as observed, nothing inflated
+- 📄 **Fix included** — findings carry remediation, not just problems
 
-Every claim on this site is drawn from Juraij's public GitHub repositories
-and LinkedIn profile. Do not add certifications, employers, or results that
-are not verifiable there — credibility is the whole point of this site.
-Security work is described accurately as isolated-lab or authorized testing.
+## 👥 Contributors
 
-## License
+<p align="center"><a href="https://github.com/juraijmughal378-png"><img src="https://github.com/juraijmughal378-png.png?size=80" width="70" alt="Juraij Sadaqat"></a></p>
 
-Content © Juraij Sadaqat. Code structure may be reused with attribution.
+<p align="center">🐉 <b><a href="https://github.com/juraijmughal378-png">Juraij Sadaqat</a></b> — author, Web Application Penetration Tester | CEH · <a href="https://juraijmughal378-png.github.io/juraij-cyber-portfolio/">Portfolio</a></p>
+
+<p align="center"><img src="https://github-readme-activity-graph.vercel.app/graph?username=juraijmughal378-png&theme=tokyo-night&hide_border=true&area=true" alt="Contribution activity"></p>
+
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=90&section=footer" alt="footer"></p>
